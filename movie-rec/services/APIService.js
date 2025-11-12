@@ -9,7 +9,7 @@
   const [results, setResults] = useState([])
 
   const url = "https://api.themoviedb.org/3/discover/movie?"
-  const options = {method: 'GET', headers: {accept: 'application/json', auth: 'API-KEY'}} //The API key could also be imported from an external file, if we don't want to commit it
+  const options = {method: 'GET', headers: {accept: 'application/json', Authorization: 'API-KEY'}} //The API key could also be imported from an external file, if we don't want to commit it
 
   useEffect(() => {
     fetch((url + various + params), options)
