@@ -1,37 +1,57 @@
-import { useState, useEffect } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { AuthButtons } from './components/Auth.jsx'
-import { apiCall } from '../services/APIService.js'
+import { useState, useMemo } from "react";
+import "./App.css";
+import { AuthButtons } from "./components/Auth.jsx";
+import { discoverMovies } from "../services/APIService.js";
+import cachedData from "./data.json";
 
 function App() {
-  const apiArray = [""];
+  const [data, setData] = useState(cachedData);
+  const results = useMemo(() => data.results || [], [data]);
 
-  function doubleFunction(){
-    const apiResults = apiCall(apiArray)
-    console.log(apiResults)
-  }
+  // useEffect(() => {
+  //   discoverMovies({
+  //     query: "bruce allmighty",
+  //   }).then((r) => {
+  //     if (!r) return;
+  //     setResults(r.results);
+  //   });
+  // }, []);
 
   return (
-    <>
-      <div>
+    <div className="grid-2rows">
+      <nav className="flex">
+        <span>Movie Recommend-inator</span>
         <AuthButtons />
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => doubleFunction(apiArray)}>
-          Search!
-        </button>
-      </div>
-    </>
-  )
+      </nav>
+      <aside>
+        <input type="text" placeholder="Search for a movie..." />
+        <button>Search</button>
+      </aside>
+      <main className="flex">
+        {results.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} />
+        ))}
+      </main>
+    </div>
+  );
 }
 
-export default App
+function MovieCard({ movie }) {
+  return (
+    <div className="movie-card">
+      <img
+        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+        alt="Movie Poster"
+      />
+      <div className="movie-info">
+        <h2>{movie.original_title}</h2>
+        <p>{movie.overview}</p>
+      </div>
+      <div className="movie-action">
+        <button>Blacklist</button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
