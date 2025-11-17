@@ -1,19 +1,25 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
-import { discoverMovies } from "../services/APIService.js";
+import { discoverMovies, searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
 import cachedData from "./data.json";
 
 function App() {
   const [data, setData] = useState(cachedData);
   const results = useMemo(() => data.results || [], [data]);
+  const [query, setQuery] = useState("");
+  const [canFetch, setCanFetch] = useState(false);
+
+  useEffect(() => {
+    setCanFetch(tmdbAPIFetchable());
+  }, [])
 
   // useEffect(() => {
   //   discoverMovies({
   //     query: "bruce allmighty",
   //   }).then((r) => {
   //     if (!r) return;
-  //     setResults(r.results);
+  //     setData(r);
   //   });
   // }, []);
 
@@ -24,11 +30,17 @@ function App() {
         <AuthButtons />
       </nav>
       <aside>
-        <input type="text" placeholder="Search for a movie..." />
-        <button>Search</button>
+        <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <button onClick={() => {
+          searchMovies({ query }).then((r) => {
+            if (!r) return;
+            setData(r);
+          })
+        }}>Search</button>
       </aside>
       <main className="flex">
-        {results.map((movie) => (
+        {canFetch || <div className="warning">TMDB API key not found. Please set it in the environment variables to enable live fetching.</div>}
+        {canFetch && results.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}
       </main>
