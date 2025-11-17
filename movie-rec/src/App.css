@@ -31,3 +31,16 @@ nav span {
   font-size: large;
   font-weight: 400;
 }
+
+.movie-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px;
+  width: 200px;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+}
+.movie-card img {
+  width: 100%;
+  border-radius: 8px;
+}
