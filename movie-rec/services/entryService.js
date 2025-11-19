@@ -19,7 +19,7 @@ import {
  * poster_path: string;
  * imdb_id: string;
  * tmdb_id: string;
- * }>} data the blacklist data to be stored
+ * }>} data the entry data to be stored
 */
 export async function createEntry (data = {}) {
   try {
@@ -55,7 +55,7 @@ export async function fetchEntry (collection) {
     currentPage = null
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
   } catch (error) {
-    console.error('Article fetch error:', error.message)
+    console.error('Entry fetch error:', error.message)
     return null
   }
 }
