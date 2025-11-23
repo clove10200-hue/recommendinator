@@ -3,6 +3,7 @@ import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
 import { discoverMovies, searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
 import cachedData from "./data.json";
+import Searchmenu from "./components/SearchMenu.jsx";
 
 function App() {
   const [data, setData] = useState(cachedData);
@@ -24,12 +25,12 @@ function App() {
   // }, []);
 
   return (
-    <div className="grid-2rows">
-      <nav className="flex">
+    <div className="container">
+      <div className="header">
         <span>Movie Recommend-inator</span>
         <AuthButtons />
-      </nav>
-      <aside>
+      </div>
+      <div className="menu">
         <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <button onClick={() => {
           searchMovies({ query }).then((r) => {
@@ -37,8 +38,9 @@ function App() {
             setData(r);
           })
         }}>Search</button>
-      </aside>
-      <main className="flex">
+        <Searchmenu/>
+      </div>
+      <main className="content">
         {canFetch || <div className="warning">TMDB API key not found. Please set it in the environment variables to enable live fetching.</div>}
         {canFetch && results.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />

@@ -4,19 +4,44 @@
   grid-template-columns: 1fr;
 } */
 
-.grid-2rows {
+.container {
+
   display: grid;
-  grid-template-rows: 1fr 1fr;
+  grid-template-areas: 
+    "header header"
+    "menu content";
+  gap: 3px;
+  grid-template-columns: 1fr 6fr;
+  background-color: black;
+  padding: 5px;
+}
+.container div {
+  background-color: white;
+  padding: 10px;
+}
+.container div.header{
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #282c34;
+  color: white;
+  font-family: "Momo Signature", cursive;
+  font-size: large;
+  font-weight: 400;
+}
+.container div.menu{
+  grid-area: menu;
+}
+.container main.content{
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: content;
 }
 .grid-2cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-}
-
-.flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 nav {
