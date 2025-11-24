@@ -1,22 +1,23 @@
-/* #root {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  grid-template-columns: 1fr;
-} */
+#root {
+  display: flex;
+  justify-content: center;
+  /* align-items: center; */
+  min-height: 100vh;
+  width: 100%;
+}
 
 .container {
-
   display: grid;
+  grid-template-rows: auto 1fr;
   grid-template-areas: 
     "header header"
     "menu content";
   gap: 3px;
   grid-template-columns: 1fr 6fr;
-  background-color: black;
-  padding: 5px;
+  background-color: oklch(22% 2% 280);
 }
 .container div {
-  background-color: white;
+  background-color: oklch(100% 0 0);
   padding: 10px;
 }
 .container div.header{
@@ -25,8 +26,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px;
-  background-color: #282c34;
-  color: white;
+  background-color: oklch(30% 0 0);
+  color: oklch(100% 0 0);
   font-family: "Momo Signature", cursive;
   font-size: large;
   font-weight: 400;
@@ -75,4 +76,27 @@ nav span {
   font-size: 1.2em;
   margin: 10px 0 5px 0;
   height: 86px;
+}
+
+.error-message {
+  color: oklch(50% 100% 20);
+  font-weight: bold;
+  background-color: white !important;
+  margin: auto;
+  padding: 0.6rem;
+  border-radius: 10px;
+
+  animation: growShrink 5s ease-in-out 2;
+}
+
+@keyframes growShrink {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1); /* grows */
+  }
+  100% {
+    transform: scale(1); /* shrinks back */
+  }
 }

@@ -13,16 +13,7 @@ function App() {
 
   useEffect(() => {
     setCanFetch(tmdbAPIFetchable());
-  }, [])
-
-  // useEffect(() => {
-  //   discoverMovies({
-  //     query: "bruce allmighty",
-  //   }).then((r) => {
-  //     if (!r) return;
-  //     setData(r);
-  //   });
-  // }, []);
+  }, []);
 
   return (
     <div className="container">
@@ -41,7 +32,7 @@ function App() {
         <Searchmenu/>
       </div>
       <main className="content">
-        {canFetch || <div className="warning">TMDB API key not found. Please set it in the environment variables to enable live fetching.</div>}
+        {canFetch || <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>}
         {canFetch && results.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}
