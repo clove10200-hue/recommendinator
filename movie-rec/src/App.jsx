@@ -17,10 +17,10 @@ function App() {
 
   return (
     <div className="container">
-      <div className="header">
+      <nav className="header">
         <span>Movie Recommend-inator</span>
         <AuthButtons />
-      </div>
+      </nav>
       <div className="menu">
         <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <button onClick={() => {

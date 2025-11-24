@@ -20,7 +20,7 @@
   background-color: oklch(100% 0 0);
   padding: 10px;
 }
-.container div.header{
+.container .header{
   grid-area: header;
   display: flex;
   justify-content: space-between;
@@ -28,9 +28,6 @@
   padding: 10px;
   background-color: oklch(30% 0 0);
   color: oklch(100% 0 0);
-  font-family: "Momo Signature", cursive;
-  font-size: large;
-  font-weight: 400;
 }
 .container div.menu{
   grid-area: menu;
@@ -45,13 +42,6 @@
   grid-template-columns: 1fr 1fr;
 }
 
-nav {
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px;
-  background-color: #282c34;
-  color: white;
-}
 nav span {
   font-family: "Momo Signature", cursive;
   font-size: large;
