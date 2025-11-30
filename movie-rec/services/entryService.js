@@ -1,4 +1,4 @@
-import { db } from '../firebaseConfig'
+import { db, DatabaseName } from '../firebaseConfig';
 import {
   collection,
   query,
@@ -22,7 +22,7 @@ import {
 */
 export async function createFavorite (data = {}) {
   try {
-    const docRef = await addDoc(collection(db, 'favorites'), data)
+    const docRef = await addDoc(collection(db, DatabaseName.FAVORITES), data)
     return { id: docRef.id, ...data }
   } catch (error) {
     console.error('Favorite add error:', error.message)
@@ -32,7 +32,7 @@ export async function createFavorite (data = {}) {
 
 /**
  * @param a document id of the entry to be deleted, as string
- * @param collection collection name where the entry is stored, as string
+ * @param {DatabaseName} collection collection name where the entry is stored, as string
  */
 export async function deleteEntry (a, collection) {
   try {
@@ -43,7 +43,7 @@ export async function deleteEntry (a, collection) {
 }
 
 /**
- * @param collection the collection name to fetch the entries from
+ * @param {DatabaseName} collection the collection name to fetch the entries from
  * @returns map of the entries in the collection
  */
 export async function fetchEntry (collection) {
