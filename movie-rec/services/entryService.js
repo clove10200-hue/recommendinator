@@ -14,16 +14,15 @@ import {
  * @param {Record<{
  * user_id: string;
  * name: string;
- * collection: string;
  * description: string;
  * poster_path: string;
  * imdb_id: string;
  * tmdb_id: string;
  * }>} data the entry data to be stored
 */
-export async function createEntry (data = {}) {
+export async function createFavorite (data = {}) {
   try {
-    const docRef = await addDoc(collection(db, data.collection), data)
+    const docRef = await addDoc(collection(db, 'favorites'), data)
     return { id: docRef.id, ...data }
   } catch (error) {
     console.error('Favorite add error:', error.message)

@@ -2,14 +2,17 @@ import { useState, useMemo, useEffect } from "react";
 import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
 import { discoverMovies, searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
+import { loggedInUserId } from "../services/authService.js";
 import cachedData from "./data.json";
 import Searchmenu from "./components/SearchMenu.jsx";
+import FavoritesButton from "./components/FavoritesButton";
 
 function App() {
   const [data, setData] = useState(cachedData);
   const results = useMemo(() => data.results || [], [data]);
   const [query, setQuery] = useState("");
   const [canFetch, setCanFetch] = useState(false);
+
 
   useEffect(() => {
     setCanFetch(tmdbAPIFetchable());
@@ -42,6 +45,16 @@ function App() {
 }
 
 function MovieCard({ movie }) {
+  const entry = {}
+
+  const user = loggedInUserId()
+  console.log("user in app:", user)
+  entry.user_id = user
+  entry.name = movie.original_title
+  entry.description = movie.overview
+  entry.poster_path = movie.poster_path
+  entry.tmdb_id = movie.id
+
   return (
     <div className="movie-card">
       <img
@@ -53,6 +66,7 @@ function MovieCard({ movie }) {
         <p>{movie.overview}</p>
       </div>
       <div className="movie-action">
+        <FavoritesButton movie={entry}/>
         <button>Blacklist</button>
       </div>
     </div>
