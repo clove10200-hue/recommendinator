@@ -22,19 +22,23 @@ function App() {
       </nav>
       <div className="menu">
         <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
-        <button onClick={() => {
-          searchMovies({ query }).then((r) => {
-            if (!r) return;
-            setData(r);
-          })
-        }}>Search</button>
-        <Searchmenu/>
+        <button
+          onClick={() => {
+            searchMovies({ query }).then((r) => {
+              if (!r) return;
+              setData(r);
+            });
+          }}
+        >
+          Search
+        </button>
+        <Searchmenu />
       </div>
       <main className="content">
-        {canFetch || <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>}
-        {canFetch && results.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
+        {canFetch || (
+          <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
+        )}
+        {canFetch && results.map((movie) => <MovieCard key={movie.id} movie={movie} />)}
       </main>
     </div>
   );
@@ -51,15 +55,12 @@ function MovieCard({ movie } = {}) {
     name: movie.original_title,
     description: movie.overview,
     poster_path: movie.poster_path,
-    tmdb_id: movie.id
+    tmdb_id: movie.id,
   };
 
   return (
     <div className="movie-card">
-      <img
-        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-        alt="Movie Poster"
-      />
+      <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt="Movie Poster" />
       <div className="movie-info">
         <h2>{movie.original_title}</h2>
         <p>{movie.overview}</p>

@@ -12,7 +12,7 @@ const firebaseConfig = {
   projectId: "this-is-fine-web-app-finale",
   storageBucket: "this-is-fine-web-app-finale.firebasestorage.app",
   messagingSenderId: "525456613533",
-  appId: "1:525456613533:web:3f15ba92246c002303b474"
+  appId: "1:525456613533:web:3f15ba92246c002303b474",
 };
 
 // Initialize Firebase
@@ -21,6 +21,5 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 
 export class DatabaseName {
-  static FAVORITES = 'favorites';
-  
+  static FAVORITES = "favorites";
 }

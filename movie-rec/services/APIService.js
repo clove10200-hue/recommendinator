@@ -1,14 +1,14 @@
 // Utility function to make authenticated fetch requests to TMDB API
 function privateFetch(url, options = {}) {
   if (!import.meta.env.VITE_TMDB_API_KEY) {
-    throw new Error('TMDB API key is not set in environment variables');
+    throw new Error("TMDB API key is not set in environment variables");
   }
   return fetch(url, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      Accept: 'application/json',
-      Authorization: 'Bearer ' + import.meta.env.VITE_TMDB_API_KEY,
+      Accept: "application/json",
+      Authorization: "Bearer " + import.meta.env.VITE_TMDB_API_KEY,
       ...options.headers,
     },
   });
@@ -16,7 +16,6 @@ function privateFetch(url, options = {}) {
 export function tmdbAPIFetchable() {
   return !!import.meta.env.VITE_TMDB_API_KEY;
 }
-
 
 /**
  * The search movie API call to TMDB (with "js types")
@@ -48,9 +47,9 @@ export function searchMovies(options = {}) {
 
   const url = "https://api.themoviedb.org/3/search/movie?" + searchParams.toString();
 
-  return privateFetch(url, { method: 'GET' })
+  return privateFetch(url, { method: "GET" })
     .then((r) => r.json())
-    .catch(error => {
+    .catch((error) => {
       console.error("Error fetching discover movies:", error);
       return null;
     });
@@ -86,9 +85,9 @@ export function discoverMovies(options = {}) {
 
   const url = "https://api.themoviedb.org/3/discover/movie?" + searchParams.toString();
 
-  return privateFetch(url, { method: 'GET' })
+  return privateFetch(url, { method: "GET" })
     .then((r) => r.json())
-    .catch(error => {
+    .catch((error) => {
       console.error("Error fetching discover movies:", error);
       return null;
     });
