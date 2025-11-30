@@ -23,12 +23,45 @@ export async function createFavorite(data = {}) {
 }
 
 /**
- * @param a document id of the entry to be deleted, as string
- * @param {DatabaseName} collection collection name where the entry is stored, as string
+ * @param {Record<{
+ * user_id: string;
+ * name: string;
+ * description: string;
+ * poster_path: string;
+ * imdb_id: string;
+ * tmdb_id: string;
+ * }>} data the entry data to be stored
  */
-export async function deleteEntry(a, collection) {
+export async function createBlacklist(data = {}) {
+  console.log("Creating favorite with data:", data);
   try {
-    await deleteDoc(doc(db, collection, a));
+    const docRef = await addDoc(collection(db, DatabaseName.BLACKLIST), data);
+    return { id: docRef.id, ...data };
+  } catch (error) {
+    console.error("Blacklist add error:", error.message);
+    return null;
+  }
+}
+
+/**
+ * Function for removing favorite entries from the database.
+ * @param entryName document id of the entry to be deleted, as string
+ */
+export async function deleteFavorite(entryName) {
+  try {
+    await deleteDoc(doc(db, DatabaseName.FAVORITES, entryName));
+  } catch (error) {
+    console.error("Delete error:", error.message);
+  }
+}
+
+/**
+ * Function for removing blacklist entires from the database.
+ * @param entryName document id of the entry to be deleted, as string
+ */
+export async function deleteBlacklist(entryName) {
+  try {
+    await deleteDoc(doc(db, DatabaseName.BLACKLIST, entryName));
   } catch (error) {
     console.error("Delete error:", error.message);
   }

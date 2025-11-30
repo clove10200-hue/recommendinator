@@ -22,4 +22,5 @@ export const db = getFirestore(app);
 
 export class DatabaseName {
   static FAVORITES = "favorites";
+  static BLACKLIST = "blacklist";
 }
