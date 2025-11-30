@@ -5,6 +5,7 @@ function createBlacklist(blacklist) {
   return true;
 }
 
-export default function BlacklistButton(favorites) {
-  return <button onClick={() => createBlacklist(favorites)}>Blacklist</button>;
+export default function BlacklistButton({ movie } = {}) {
+  return <button onClick={() => createBlacklist(movie)}>Blacklist</button>;
 }
+

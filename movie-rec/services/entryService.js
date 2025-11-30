@@ -12,6 +12,7 @@ import { collection, query, getDocs, addDoc, orderBy, limit, doc, deleteDoc } fr
  * }>} data the entry data to be stored
  */
 export async function createFavorite(data = {}) {
+  console.log("Creating favorite with data:", data);
   try {
     const docRef = await addDoc(collection(db, DatabaseName.FAVORITES), data);
     return { id: docRef.id, ...data };

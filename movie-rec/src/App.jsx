@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
 import { searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
-import { loggedInUserId } from "../services/authService.js";
+import { useAuthentication } from "../services/authService.js";
 import cachedData from "./data.json";
 import Searchmenu from "./components/SearchMenu.jsx";
 import FavoritesButton from "./components/FavoritesButton";
@@ -50,8 +50,16 @@ function App() {
  * @returns {JSX.Element} The movie card component
  */
 function MovieCard({ movie } = {}) {
+  const user = useAuthentication();
+  if (!user)
+    return (
+      <div className="movie-card">
+        <p>Please log in to see movie details.</p>
+      </div>
+    );
+
   const entry = {
-    user_id: loggedInUserId(),
+    user_id: user ? user.uid : null,
     name: movie.original_title,
     description: movie.overview,
     poster_path: movie.poster_path,
