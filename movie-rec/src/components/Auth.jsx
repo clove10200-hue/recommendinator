@@ -1,8 +1,7 @@
 import {
   login, logout,
-  loggedInUserDisplayName
+  loggedInUserDisplayName, isLoggedIn
 } from "../../services/authService";
-import { useAuthentication } from "../../services/authService";
 
 export function SignIn() {
   return <button onClick={login}>Sign In</button>;
@@ -21,6 +20,6 @@ export function SignOut() {
 }
 
 export function AuthButtons() {
-  const user = useAuthentication();
+  const user = isLoggedIn();
   return user ? <SignOut /> : <SignIn />;
 }

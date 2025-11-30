@@ -9,6 +9,10 @@ export function logout() {
   return signOut(auth);
 }
 
+export function isLoggedIn() {
+  return !!auth.currentUser;
+}
+
 export function loggedInUserId(){
   return auth.currentUser?.uid ?? null;
 }
