@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 export default function SearchMenu() {
-  const[optionGenre, setOptionGenre] = useState("")
-  const[optionLang, setOptionLang] = useState("")
+  const [optionGenre, setOptionGenre] = useState("");
+  const [optionLang, setOptionLang] = useState("");
   return (
     <div className="left">
       <h2>Search Menu</h2>
@@ -17,7 +17,7 @@ export default function SearchMenu() {
           </select>
         </div>
         <div>
-          <select value={optionLang} onChange={(b)=> setOptionLang(b.target.value)} className="language" id="language">
+          <select value={optionLang} onChange={(b) => setOptionLang(b.target.value)} className="language" id="language">
             <option value="">Choose a language</option>
             <option value="en">English</option>
             <option value="fr">French</option>

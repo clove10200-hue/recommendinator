@@ -50,10 +50,19 @@ function App() {
           <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
         )}
         {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
-        {canFetch && user && results.map((movie) => <MovieCard key={movie.id} movie={movie} refreshFilters={() => {
-          fetchAllBlacklists().then((b) => setBlacklist(b));
-          fetchAllFavorites().then((f) => setFavorites(f));
-        }} favorite={favorites.some((f) => f.tmdb_id === movie.id)} />)}
+        {canFetch &&
+          user &&
+          results.map((movie) => (
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              refreshFilters={() => {
+                fetchAllBlacklists().then((b) => setBlacklist(b));
+                fetchAllFavorites().then((f) => setFavorites(f));
+              }}
+              favorite={favorites.some((f) => f.tmdb_id === movie.id)}
+            />
+          ))}
       </main>
     </div>
   );

@@ -30,8 +30,8 @@ export function useAuthentication() {
 
   useEffect(() => {
     return auth.onAuthStateChanged((user) => {
-      user ? setUser(user) : setUser(null)
-    })
+      user ? setUser(user) : setUser(null);
+    });
   }, []);
 
   return user;
