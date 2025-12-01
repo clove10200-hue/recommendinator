@@ -1,21 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { searchMovies } from "../../services/APIService.js";
 
 export default function SearchMenu({ data, setData }) {
   const [optionGenre, setOptionGenre] = useState("");
   const [optionLang, setOptionLang] = useState("");
   const [query, setQuery] = useState("");
+  
+  
+  function fetchData() {
+    searchMovies({ 
+      query,
+      genre: optionGenre,
+      language: optionLang
+    }).then((r) => {
+      if (!r) return;
+      setData(r);
+    });
+  }
+
+  // Following is commented out as we preload data from data.json (to reduce API calls during development)
+  // useEffect(() => {
+  //   fetchData()
+  // }, [])
 
   return (
     <div className="left">
       <h2>Search Menu</h2>
       <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
       <button
-        onClick={() => {
-          searchMovies({ query }).then((r) => {
-            if (!r) return;
-            setData(r);
-          });
-        }}
+        onClick={() => fetchData()}
       >
         Search
       </button>

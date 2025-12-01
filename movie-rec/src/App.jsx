@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
-import { searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
+import { tmdbAPIFetchable } from "../services/APIService.js";
 import { useAuthentication } from "../services/authService.js";
 import cachedData from "./data.json";
 import SearchMenu from "./components/SearchMenu.jsx";
