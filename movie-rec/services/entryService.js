@@ -1,5 +1,5 @@
 import { db, DatabaseName } from "../firebaseConfig";
-import { collection, query, getDocs, addDoc, orderBy, limit, doc, deleteDoc } from "firebase/firestore";
+import { collection, query, getDocs, addDoc, orderBy, limit, doc, deleteDoc, where } from "firebase/firestore";
 
 /**
  * @param {Record<{
@@ -82,12 +82,12 @@ export async function fetchEntry(collection) {
 }
 
 /**
- * @param {DatabaseName} collection the collection name to fetch the entries from
+ * @param {string} user_id The user ID to fetch the favorite entries for
  * @returns map of the entries in the collection
  */
-export async function fetchAllFavorites() {
+export async function fetchAllFavorites(user_id) {
   try {
-    const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), orderBy("name", "desc")));
+    const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), where("user_id", "==", user_id), orderBy("name", "desc")));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Entry fetch error:", error.message);
@@ -96,12 +96,12 @@ export async function fetchAllFavorites() {
 }
 
 /**
- * @param {DatabaseName} collection the collection name to fetch the entries from
+ * @param {string} user_id The user ID to fetch the blacklist entries for
  * @returns map of the entries in the collection
  */
-export async function fetchAllBlacklists() {
+export async function fetchAllBlacklists(user_id) {
   try {
-    const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), orderBy("name", "desc")));
+    const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), where("user_id", "==", user_id), orderBy("name", "desc")));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Entry fetch error:", error.message);

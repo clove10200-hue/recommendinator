@@ -11,18 +11,19 @@ import { fetchAllBlacklists, fetchAllFavorites } from "../services/entryService.
 
 function App() {
   const [data, setData] = useState(cachedData);
-  const [favorites, setFavorites] = useState([]);
-  const [blacklist, setBlacklist] = useState([]);
-  const results = useMemo(() => data.results.filter((movie) => !blacklist.some((b) => b.tmdb_id === movie.id)) || [], [data, blacklist]);
+  const [favorites, setFavorites] = useState(null);
+  const [blacklist, setBlacklist] = useState(null);
+  const results = useMemo(() => data.results.filter((movie) => !(blacklist||[]).some((b) => b.tmdb_id === movie.id)) || [], [data, blacklist]);
   const [query, setQuery] = useState("");
   const canFetch = tmdbAPIFetchable();
   const user = useAuthentication();
+  const canLoad = useMemo(() => canFetch && user && blacklist != null && favorites != null, [canFetch, user, blacklist, favorites]);
 
   useEffect(() => {
     if (!(canFetch && user)) return;
 
-    fetchAllBlacklists().then((b) => setBlacklist(b));
-    fetchAllFavorites().then((f) => setFavorites(f));
+    fetchAllBlacklists(user.id).then((b) => setBlacklist(b));
+    fetchAllFavorites(user.id).then((f) => setFavorites(f));
   }, [canFetch, user]);
 
   return (
@@ -50,9 +51,8 @@ function App() {
           <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
         )}
         {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
-        {canFetch &&
-          user &&
-          results.map((movie) => (
+        {(blacklist == null || favorites == null) && <span className="error-message">There seems to have been an error with your authentication.</span>}
+        {canLoad && results.map((movie) => (
             <MovieCard
               key={movie.id}
               movie={movie}
@@ -60,7 +60,7 @@ function App() {
                 fetchAllBlacklists().then((b) => setBlacklist(b));
                 fetchAllFavorites().then((f) => setFavorites(f));
               }}
-              favorite={favorites.some((f) => f.tmdb_id === movie.id)}
+              favorite={(favorites || []).some((f) => f.tmdb_id === movie.id)}
             />
           ))}
       </main>
