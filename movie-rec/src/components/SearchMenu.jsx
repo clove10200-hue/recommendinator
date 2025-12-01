@@ -1,6 +1,6 @@
-import {useState} from React;
+import { useState } from 'react';
 
-export default function Searchmenu() {
+export default function SearchMenu() {
   const[optionGenre, setOptionGenre] = useState("")
   const[optionLang, setOptionLang] = useState("")
   return (

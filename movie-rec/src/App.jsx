@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import "./App.css";
 import { AuthButtons } from "./components/Auth.jsx";
 import { searchMovies, tmdbAPIFetchable } from "../services/APIService.js";
@@ -7,12 +7,23 @@ import cachedData from "./data.json";
 import Searchmenu from "./components/SearchMenu.jsx";
 import FavoritesButton from "./components/FavoritesButton";
 import BlacklistButton from "./components/BlacklistButton";
+import { fetchAllBlacklists, fetchAllFavorites } from "../services/entryService.js";
 
 function App() {
   const [data, setData] = useState(cachedData);
-  const results = useMemo(() => data.results || [], [data]);
+  const [favorites, setFavorites] = useState([]);
+  const [blacklist, setBlacklist] = useState([]);
+  const results = useMemo(() => data.results.filter((movie) => !blacklist.some((b) => b.tmdb_id === movie.id)) || [], [data, blacklist]);
   const [query, setQuery] = useState("");
   const canFetch = tmdbAPIFetchable();
+  const user = useAuthentication();
+
+  useEffect(() => {
+    if (!(canFetch && user)) return;
+
+    fetchAllBlacklists().then((b) => setBlacklist(b));
+    fetchAllFavorites().then((f) => setFavorites(f));
+  }, [canFetch, user]);
 
   return (
     <div className="container">
@@ -38,7 +49,11 @@ function App() {
         {canFetch || (
           <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
         )}
-        {canFetch && results.map((movie) => <MovieCard key={movie.id} movie={movie} />)}
+        {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
+        {canFetch && user && results.map((movie) => <MovieCard key={movie.id} movie={movie} refreshFilters={() => {
+          fetchAllBlacklists().then((b) => setBlacklist(b));
+          fetchAllFavorites().then((f) => setFavorites(f));
+        }} favorite={favorites.some((f) => f.tmdb_id === movie.id)} />)}
       </main>
     </div>
   );
@@ -49,7 +64,7 @@ function App() {
  * @param {Record<string,Record<string,string>>} options
  * @returns {JSX.Element} The movie card component
  */
-function MovieCard({ movie } = {}) {
+function MovieCard({ movie, favorite, refreshFilters } = {}) {
   const user = useAuthentication();
   if (!user)
     return (
@@ -74,8 +89,8 @@ function MovieCard({ movie } = {}) {
         <p>{movie.overview}</p>
       </div>
       <div className="movie-action">
-        <FavoritesButton movie={entry} />
-        <BlacklistButton movie={entry} />
+        <FavoritesButton movie={entry} refreshFilters={refreshFilters} favorite={favorite} />
+        <BlacklistButton movie={entry} refreshFilters={refreshFilters} />
       </div>
     </div>
   );

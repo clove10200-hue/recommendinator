@@ -33,7 +33,7 @@ export async function createFavorite(data = {}) {
  * }>} data the entry data to be stored
  */
 export async function createBlacklist(data = {}) {
-  console.log("Creating favorite with data:", data);
+  console.log("Creating blacklist with data:", data);
   try {
     const docRef = await addDoc(collection(db, DatabaseName.BLACKLIST), data);
     return { id: docRef.id, ...data };
@@ -74,7 +74,34 @@ export async function deleteBlacklist(entryName) {
 export async function fetchEntry(collection) {
   try {
     const snapshot = await getDocs(query(collection(db, collection), orderBy("name", "desc"), limit(5)));
-    currentPage = null;
+    return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  } catch (error) {
+    console.error("Entry fetch error:", error.message);
+    return null;
+  }
+}
+
+/**
+ * @param {DatabaseName} collection the collection name to fetch the entries from
+ * @returns map of the entries in the collection
+ */
+export async function fetchAllFavorites() {
+  try {
+    const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), orderBy("name", "desc")));
+    return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  } catch (error) {
+    console.error("Entry fetch error:", error.message);
+    return null;
+  }
+}
+
+/**
+ * @param {DatabaseName} collection the collection name to fetch the entries from
+ * @returns map of the entries in the collection
+ */
+export async function fetchAllBlacklists() {
+  try {
+    const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), orderBy("name", "desc")));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Entry fetch error:", error.message);
