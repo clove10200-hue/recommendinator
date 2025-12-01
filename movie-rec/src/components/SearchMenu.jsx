@@ -1,10 +1,14 @@
-export default function Searchmenu({}) {
+import {useState} from React;
+
+export default function Searchmenu() {
+  const[optionGenre, setOptionGenre] = useState("")
+  const[optionLang, setOptionLang] = useState("")
   return (
     <div className="left">
       <h2>Search Menu</h2>
       <div className="menu">
         <div>
-          <select className="genre" id="genre">
+          <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre">
             <option value="">Choose a genre</option>
             <option value="action">Action</option>
             <option value="horror">Horror</option>
@@ -13,7 +17,7 @@ export default function Searchmenu({}) {
           </select>
         </div>
         <div>
-          <select className="language" id="language">
+          <select value={optionLang} onChange={(b)=> setOptionLang(b.target.value)} className="language" id="language">
             <option value="">Choose a language</option>
             <option value="en">English</option>
             <option value="fr">French</option>
