@@ -1,11 +1,25 @@
 import { useState } from "react";
 
-export default function SearchMenu() {
+export default function SearchMenu({ data, setData }) {
   const [optionGenre, setOptionGenre] = useState("");
   const [optionLang, setOptionLang] = useState("");
+  const [query, setQuery] = useState("");
+
   return (
     <div className="left">
       <h2>Search Menu</h2>
+      <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
+      <button
+        onClick={() => {
+          searchMovies({ query }).then((r) => {
+            if (!r) return;
+            setData(r);
+          });
+        }}
+      >
+        Search
+      </button>
+
       <div className="menu">
         <div>
           <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre">
