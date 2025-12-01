@@ -21,9 +21,9 @@ function App() {
 
   useEffect(() => {
     if (!(canFetch && user)) return;
-
-    fetchAllBlacklists(user.id).then((b) => setBlacklist(b));
-    fetchAllFavorites(user.id).then((f) => setFavorites(f));
+    console.log("Fetching user data...", user.auth.currentUser.uid);
+    fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
+    fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
   }, [canFetch, user]);
 
   return (

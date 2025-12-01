@@ -87,7 +87,7 @@ export async function fetchEntry(collection) {
  */
 export async function fetchAllFavorites(user_id) {
   try {
-    const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), where("user_id", "==", user_id), orderBy("name", "desc")));
+    const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), where("user_id", "==", user_id)));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Entry fetch error:", error.message);
@@ -101,7 +101,7 @@ export async function fetchAllFavorites(user_id) {
  */
 export async function fetchAllBlacklists(user_id) {
   try {
-    const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), where("user_id", "==", user_id), orderBy("name", "desc")));
+    const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), where("user_id", "==", user_id)));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Entry fetch error:", error.message);
