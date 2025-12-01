@@ -10,8 +10,8 @@ export default function SearchMenu({ data, setData }) {
   function fetchData() {
     searchMovies({ 
       query,
-      genre: optionGenre,
-      language: optionLang
+      genre: optionGenre || undefined,
+      language: optionLang || undefined
     }).then((r) => {
       if (!r) return;
       setData(r);
@@ -36,7 +36,7 @@ export default function SearchMenu({ data, setData }) {
       <div className="menu">
         <div>
           <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre">
-            <option value="">Choose a genre</option>
+            <option value="" disabled selected>Choose a genre</option>
             <option value="action">Action</option>
             <option value="horror">Horror</option>
             <option value="romance">Romance</option>
@@ -45,7 +45,7 @@ export default function SearchMenu({ data, setData }) {
         </div>
         <div>
           <select value={optionLang} onChange={(b) => setOptionLang(b.target.value)} className="language" id="language">
-            <option value="">Choose a language</option>
+            <option value="" disabled selected>Choose a language</option>
             <option value="en">English</option>
             <option value="fr">French</option>
             <option value="es">Spanish</option>
