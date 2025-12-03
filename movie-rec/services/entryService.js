@@ -12,7 +12,7 @@ import { collection, query, getDocs, addDoc, orderBy, limit, doc, deleteDoc, whe
  * }>} data the entry data to be stored
  */
 export async function createFavorite(data = {}) {
-  console.log("Creating favorite with data:", data);
+  // console.log("Creating favorite with data:", data);
   try {
     const docRef = await addDoc(collection(db, DatabaseName.FAVORITES), data);
     return { id: docRef.id, ...data };
@@ -33,7 +33,7 @@ export async function createFavorite(data = {}) {
  * }>} data the entry data to be stored
  */
 export async function createBlacklist(data = {}) {
-  console.log("Creating blacklist with data:", data);
+  // console.log("Creating blacklist with data:", data);
   try {
     const docRef = await addDoc(collection(db, DatabaseName.BLACKLIST), data);
     return { id: docRef.id, ...data };
@@ -48,6 +48,10 @@ export async function createBlacklist(data = {}) {
  * @param entryName document id of the entry to be deleted, as string
  */
 export async function deleteFavorite(entryName) {
+  if (!entryName) {
+    console.error("Entry name is required to call deleteFavorite");
+    return;
+  }
   try {
     await deleteDoc(doc(db, DatabaseName.FAVORITES, entryName));
   } catch (error) {
@@ -60,6 +64,10 @@ export async function deleteFavorite(entryName) {
  * @param entryName document id of the entry to be deleted, as string
  */
 export async function deleteBlacklist(entryName) {
+  if (!entryName) {
+    console.error("Entry name is required to call deleteBlacklist");
+    return;
+  }
   try {
     await deleteDoc(doc(db, DatabaseName.BLACKLIST, entryName));
   } catch (error) {
@@ -72,6 +80,10 @@ export async function deleteBlacklist(entryName) {
  * @returns map of the entries in the collection
  */
 export async function fetchEntry(collection) {
+  if (!collection) {
+    console.error("Collection name is required to call fetchEntry");
+    return null;
+  }
   try {
     const snapshot = await getDocs(query(collection(db, collection), orderBy("name", "desc"), limit(5)));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
@@ -86,6 +98,10 @@ export async function fetchEntry(collection) {
  * @returns map of the entries in the collection
  */
 export async function fetchAllFavorites(user_id) {
+  if (!user_id) {
+    console.error("Must be logged in to call fetchAllFavorites");
+    return null;
+  }
   try {
     const snapshot = await getDocs(query(collection(db, DatabaseName.FAVORITES), where("user_id", "==", user_id)));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
@@ -100,6 +116,10 @@ export async function fetchAllFavorites(user_id) {
  * @returns map of the entries in the collection
  */
 export async function fetchAllBlacklists(user_id) {
+  if (!user_id) {
+    console.error("Must be logged in to call fetchAllBlacklists");
+    return null;
+  }
   try {
     const snapshot = await getDocs(query(collection(db, DatabaseName.BLACKLIST), where("user_id", "==", user_id)));
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));

@@ -18,11 +18,15 @@ export function isLoggedIn() {
 }
 
 export function loggedInUserId() {
-  return auth.currentUser?.uid ?? null;
+  const user = useAuthentication();
+  if (!user) return null;
+  return auth.currentUser?.uid;
 }
 
 export function loggedInUserDisplayName() {
-  return auth.currentUser?.displayName ?? "Guest";
+  const user = useAuthentication();
+  if (!user) return "Guest";
+  return auth.currentUser?.displayName;
 }
 
 export function useAuthentication() {
