@@ -60,7 +60,10 @@ export default function SearchMenu({ data, setData, favorites}) {
       {favorites && <div>
         {favorites.map((f, i)=>(
           <div className="in-fav" key={i}>
-            {f.name}
+            <p>{f.name}</p>
+            <img className="in-fav" 
+            src={`https://image.tmdb.org/t/p/w500${f.poster_path}`}
+            alt="Movie Poster" />
             <FavoriteDelete favID={f.id} />
           </div>
         ))}

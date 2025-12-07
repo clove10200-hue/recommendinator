@@ -81,14 +81,18 @@ nav span {
 
 .in-fav {
   border: 2px solid black;
+  flex-direction: column;
   box-shadow: 5px 5px;
   transition: height;
   transition-duration: 2s;
-  display: grid;
+  justify-content: center;
+  align-items: center;
+  display: flex;
 }
 
-.in-fav:hover{
-  height: 120px;
+.in-fav img{
+  height: 150px;
+  width: 100px;
 }
 
 @keyframes growShrink {
