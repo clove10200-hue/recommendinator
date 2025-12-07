@@ -41,7 +41,7 @@ function App() {
           <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
         )}
         {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
-        {(blacklist == null || favorites == null) && <span className="error-message">There seems to have been an error with your authentication.</span>}
+        {user && (blacklist == null || favorites == null) && <span className="error-message">There seems to have been an error with your authentication.</span>}
         {canLoad && results.map((movie) => (
             <MovieCard
               key={movie.id}
