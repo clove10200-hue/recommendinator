@@ -18,14 +18,14 @@ function App() {
   const user = useAuthentication();
   const canLoad = useMemo(() => canFetch && user && blacklist != null && favorites != null, [canFetch, user, blacklist, favorites]);
 
-  useEffect(() => {
+  function refreshFilters() {
     if (!(canFetch && user)) return;
     fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
     fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
-    console.log("blacklist is after: ", blacklist)
-    console.log("favorites is after: ", favorites)
-
-  }, [canFetch, user]);
+    // console.log("blacklist is before: ", blacklist)
+    // console.log("favorites is before: ", favorites)
+  }
+  useEffect(() => refreshFilters(), [canFetch, user]);
 
   return (
     <div className="container">
@@ -34,7 +34,7 @@ function App() {
         <AuthButtons />
       </nav>
       <div className="menu">
-        <SearchMenu data={data} setData={setData} favorites={favorites} />
+        <SearchMenu data={data} setData={setData} favorites={favorites} refreshFilters={refreshFilters} />
       </div>
       <main className="content">
         {canFetch || (
@@ -43,16 +43,13 @@ function App() {
         {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
         {user && (blacklist == null || favorites == null) && <span className="error-message">There seems to have been an error with your authentication.</span>}
         {canLoad && results.map((movie) => (
-            <MovieCard
-              key={movie.id}
-              movie={movie}
-              refreshFilters={() => {
-                fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
-                fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
-              }}
-              favorite={(favorites || []).some((f) => f.tmdb_id === movie.id)}
-            />
-          ))}
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            refreshFilters={refreshFilters}
+            favorites={favorites}
+          />
+        ))}
       </main>
     </div>
   );
@@ -63,11 +60,12 @@ function App() {
  * @param {Record<string,Record<string,string>>} options
  * @returns {JSX.Element} The movie card component
  */
-function MovieCard({ movie, favorite, refreshFilters } = {}) {
+function MovieCard({ movie, favorites, refreshFilters } = {}) {
+  const favorite = useMemo(() => (favorites || []).find((f) => f.tmdb_id === movie.id), [favorites, movie]);
   const user = useAuthentication();
   if (!user)
     return (
-      <div className="movie-card">
+  <div className="movie-card">
         <p>Please log in to see movie details.</p>
       </div>
     );

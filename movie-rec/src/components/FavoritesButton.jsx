@@ -1,8 +1,14 @@
-import { createFavorite} from "../../services/entryService";
+import { createFavorite, deleteFavorite } from "../../services/entryService";
 
-export default function FavoritesButton({ movie, refreshFilters } = {}) {
-
-  return <button onClick={() => {
-  createFavorite(movie).then(() => refreshFilters());
-  }}>{"Favorite"}</button>;
+export default function FavoritesButton({ movie, favorite, refreshFilters } = {}) {
+  return (
+    <button
+      onClick={() => {
+        if (!favorite) createFavorite(movie).then(() => refreshFilters());
+        else deleteFavorite(favorite.id).then(() => refreshFilters());
+      }}
+    >
+      {favorite ? "Unfavorite" : "Favorite"}
+    </button>
+  );
 }
