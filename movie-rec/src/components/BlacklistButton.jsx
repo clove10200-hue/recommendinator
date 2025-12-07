@@ -1,7 +1,7 @@
 import { createBlacklist, deleteBlacklist } from "../../services/entryService";
 import { useState } from "react";
 
-export default function BlacklistButton({ movie, refreshFilters } = {}) {
+export default function BlacklistButton({movie} = {}) {
   const [blacklisted, setBlacklisted] = useState(false);
   return (
     <button

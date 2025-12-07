@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { searchMovies } from "../../services/APIService.js";
+import FavoriteDelete from "./FavoriteDelete.jsx";
 
-export default function SearchMenu({ data, setData }) {
+export default function SearchMenu({ data, setData, favorites}) {
   const [optionGenre, setOptionGenre] = useState("");
   const [optionLang, setOptionLang] = useState("");
   const [query, setQuery] = useState("");
@@ -53,6 +54,17 @@ export default function SearchMenu({ data, setData }) {
             <option value="it">Italian</option>
           </select>
         </div>
+      </div>
+      <div>
+      <h2>Favorites</h2>
+      {favorites && <div>
+        {favorites.map((f, i)=>(
+          <div className="in-fav" key={i}>
+            {f.name}
+            <FavoriteDelete favID={f.id} />
+          </div>
+        ))}
+        </div>}
       </div>
     </div>
   );

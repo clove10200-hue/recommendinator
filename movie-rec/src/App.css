@@ -79,6 +79,18 @@ nav span {
   animation: growShrink 5s ease-in-out 2;
 }
 
+.in-fav {
+  border: 2px solid black;
+  box-shadow: 5px 5px;
+  transition: height;
+  transition-duration: 2s;
+  display: grid;
+}
+
+.in-fav:hover{
+  height: 120px;
+}
+
 @keyframes growShrink {
   0% {
     transform: scale(1);

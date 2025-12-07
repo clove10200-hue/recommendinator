@@ -22,6 +22,9 @@ function App() {
     if (!(canFetch && user)) return;
     fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
     fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
+    console.log("blacklist is after: ", blacklist)
+    console.log("favorites is after: ", favorites)
+
   }, [canFetch, user]);
 
   return (
@@ -31,7 +34,7 @@ function App() {
         <AuthButtons />
       </nav>
       <div className="menu">
-        <SearchMenu data={data} setData={setData} />
+        <SearchMenu data={data} setData={setData} favorites={favorites} />
       </div>
       <main className="content">
         {canFetch || (
@@ -44,8 +47,8 @@ function App() {
               key={movie.id}
               movie={movie}
               refreshFilters={() => {
-                fetchAllBlacklists().then((b) => setBlacklist(b));
-                fetchAllFavorites().then((f) => setFavorites(f));
+                fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
+                fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
               }}
               favorite={(favorites || []).some((f) => f.tmdb_id === movie.id)}
             />
