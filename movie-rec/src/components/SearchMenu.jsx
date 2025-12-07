@@ -3,7 +3,7 @@ import { searchMovies } from "../../services/APIService.js";
 import FavoriteDelete from "./FavoriteDelete.jsx";
 
 export default function SearchMenu({ data, setData, favorites, refreshFilters } = {}) {
-  const [optionGenre, setOptionGenre] = useState("");
+  const [optionYear, setOptionYear] = useState("");
   const [optionLang, setOptionLang] = useState("");
   const [query, setQuery] = useState("");
 
@@ -11,7 +11,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
     if ((!query || query.trim() === "") && !optionGenre && !optionLang) return;
     searchMovies({
       query,
-      genre: optionGenre || undefined,
+      year: optionYear || undefined,
       language: optionLang || undefined,
     }).then((r) => {
       if (!r) return;
@@ -27,19 +27,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
 
       <div className="menu">
         <div>
-          <select
-            value={optionGenre}
-            onChange={(a) => setOptionGenre(a.target.value)}
-            className="genre"
-            id="genre"
-            defaultValue={undefined}
-          >
-            <option value={undefined}>Choose a genre</option>
-            <option value="action">Action</option>
-            <option value="horror">Horror</option>
-            <option value="romance">Romance</option>
-            <option value="sci-fi">Science Fiction</option>
-          </select>
+          <input type="text" placeholder="Search by release year..." value={optionYear} onChange={(e) => setOptionYear(e.target.value)} /> 
         </div>
         <div>
           <select
