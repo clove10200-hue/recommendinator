@@ -13,7 +13,10 @@ function App() {
   const [data, setData] = useState(cachedData);
   const [favorites, setFavorites] = useState(null);
   const [blacklist, setBlacklist] = useState(null);
-  const results = useMemo(() => data.results.filter((movie) => !(blacklist||[]).some((b) => b.tmdb_id === movie.id)) || [], [data, blacklist]);
+  const results = useMemo(
+    () => data.results.filter((movie) => !(blacklist || []).some((b) => b.tmdb_id === movie.id)) || [],
+    [data, blacklist],
+  );
   const canFetch = tmdbAPIFetchable();
   const user = useAuthentication();
   const canLoad = useMemo(() => canFetch && user && blacklist != null && favorites != null, [canFetch, user, blacklist, favorites]);
@@ -41,15 +44,11 @@ function App() {
           <span className="error-message">TMDB API key not found. Please set it in the environment variables to enable live fetching.</span>
         )}
         {!user && <span className="error-message">Log in to enable adding movies to your favorites and blacklist.</span>}
-        {user && (blacklist == null || favorites == null) && <span className="error-message">There seems to have been an error with your authentication.</span>}
-        {canLoad && results.map((movie) => (
-          <MovieCard
-            key={movie.id}
-            movie={movie}
-            refreshFilters={refreshFilters}
-            favorites={favorites}
-          />
-        ))}
+        {user && (blacklist == null || favorites == null) && (
+          <span className="error-message">There seems to have been an error with your authentication.</span>
+        )}
+        {canLoad &&
+          results.map((movie) => <MovieCard key={movie.id} movie={movie} refreshFilters={refreshFilters} favorites={favorites} />)}
       </main>
     </div>
   );
@@ -65,7 +64,7 @@ function MovieCard({ movie, favorites, refreshFilters } = {}) {
   const user = useAuthentication();
   if (!user)
     return (
-  <div className="movie-card">
+      <div className="movie-card">
         <p>Please log in to see movie details.</p>
       </div>
     );
