@@ -33,3 +33,17 @@ Firebase with two collections:
 Documents in each collection store relevant data from the API query - movie name, its TMDB ID, its description, and a URL path to its official release poster. An additional field is appended to each document that contains the UID of the user that added it to the collection to allow the favorites & blacklists to work per-user.
 
 Data is queried directly from each main collection, and the security rules are leveraged to sort for each user. Users can only read, write, or delete their own documents, in laymen terms if their UID matches the UID field in a document; this circumvents the need to directly filter out documents in the database by user
+
+## Images
+
+### Favorites & Search Working
+
+![Favorites & Search Working](https://discord.mx/phAIAiV9Tc.png)
+
+### Default Home screen
+
+![Default home screen](https://discord.mx/4SLiKouDn1.png)
+
+### Home Logged out
+
+![Logged out](https://discord.mx/1Cw4whLbvi.png)
