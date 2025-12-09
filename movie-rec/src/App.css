@@ -32,6 +32,12 @@
 .container div.menu {
   grid-area: menu;
 }
+@media (max-width: 435px) {
+  .container div.menu {
+    display: none;
+  }
+}
+
 .container main.content {
   display: flex;
   flex-wrap: wrap;
