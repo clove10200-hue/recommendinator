@@ -5,9 +5,8 @@ import { tmdbAPIFetchable } from "../services/APIService.js";
 import { useAuthentication } from "../services/authService.js";
 import cachedData from "./data.json";
 import SearchMenu from "./components/SearchMenu.jsx";
-import FavoritesButton from "./components/FavoritesButton";
-import BlacklistButton from "./components/BlacklistButton";
 import { fetchAllBlacklists, fetchAllFavorites } from "../services/entryService.js";
+import MovieCard from "./components/MovieCard.jsx";
 
 function App() {
   const [data, setData] = useState(cachedData);
@@ -22,7 +21,11 @@ function App() {
   const canLoad = useMemo(() => canFetch && user && blacklist != null && favorites != null, [canFetch, user, blacklist, favorites]);
 
   function refreshFilters() {
-    if (!(canFetch && user)) return;
+    if (!(canFetch && user)) {
+      setBlacklist(null);
+      setFavorites(null);
+      return;
+    }
     fetchAllBlacklists(user.auth.currentUser.uid).then((b) => setBlacklist(b));
     fetchAllFavorites(user.auth.currentUser.uid).then((f) => setFavorites(f));
     // console.log("blacklist is before: ", blacklist)
@@ -50,44 +53,6 @@ function App() {
         {canLoad &&
           results.map((movie) => <MovieCard key={movie.id} movie={movie} refreshFilters={refreshFilters} favorites={favorites} />)}
       </main>
-    </div>
-  );
-}
-
-/**
- * The movie card component
- * @param {Record<string,Record<string,string>>} options
- * @returns {JSX.Element} The movie card component
- */
-function MovieCard({ movie, favorites, refreshFilters } = {}) {
-  const favorite = useMemo(() => (favorites || []).find((f) => f.tmdb_id === movie.id), [favorites, movie]);
-  const user = useAuthentication();
-  if (!user)
-    return (
-      <div className="movie-card">
-        <p>Please log in to see movie details.</p>
-      </div>
-    );
-
-  const entry = {
-    user_id: user ? user.uid : null,
-    name: movie.original_title,
-    description: movie.overview,
-    poster_path: movie.poster_path,
-    tmdb_id: movie.id,
-  };
-
-  return (
-    <div className="movie-card">
-      <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt="Movie Poster" />
-      <div className="movie-info">
-        <h2>{movie.original_title}</h2>
-        <p>{movie.overview}</p>
-      </div>
-      <div className="movie-action">
-        <FavoritesButton movie={entry} refreshFilters={refreshFilters} favorite={favorite} />
-        <BlacklistButton movie={entry} refreshFilters={refreshFilters} />
-      </div>
     </div>
   );
 }
