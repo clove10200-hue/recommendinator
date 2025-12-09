@@ -15,15 +15,13 @@ This is hosted on my server till Jan 2, 2026 (or possibly later TBD).
 
 ## App Target Audience
 
-some stuff
-
-app demo screenshots goes here
+The intended audience of this app is a person who wants to start watching new movies but doesn't know where to start. The Recommend-inator provides recommendations based off of provided preferences and allows users to reject or collect movies to curate a 'diary' of watched movies.
 
 ## Tech Highlights
 
 ### API
 
-We used the [TMDB movie query API](https://developer.themoviedb.org/reference/). Specifically used was the Search query functionality, which allows for querying by title, language, and release year, to let the user give general parameters for the query.
+We used the [TMDB movie query API](https://developer.themoviedb.org/reference/). Specifically used was the Search query functionality, which allows for querying by title, language, and release year, to let the user give general parameters for the query. Also used was the Discover functionality to query based off of genre and keywords, in order to give the app its base recommendation functionality. 
 
 ### Database
 
