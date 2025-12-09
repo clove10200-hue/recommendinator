@@ -38,12 +38,12 @@ Data is queried directly from each main collection, and the security rules are l
 
 ### Favorites & Search Working
 
-![Favorites & Search Working](https://discord.mx/phAIAiV9Tc.png)
+![Favorites & Search Working](./images/search-favorites.png)
 
 ### Default Home screen
 
-![Default home screen](https://discord.mx/4SLiKouDn1.png)
+![Default home screen](./images/default-home.png)
 
 ### Home Logged out
 
-![Logged out](https://discord.mx/1Cw4whLbvi.png)
+![Logged out](./images/logged-out.png)
