@@ -56,9 +56,9 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
           onChange={(b) => setOptionLang(b.target.value)}
           className="language"
           id="language"
-          defaultValue={undefined}
+          defaultValue=""
         >
-          <option value={undefined}>Choose a language</option>
+          <option value="">Choose a language</option>
           <option value="en">English</option>
           <option value="fr">French</option>
           <option value="es">Spanish</option>
@@ -67,7 +67,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
       </div>
       <div>
         <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre" defaultValue={undefined}>
-          <option value={undefined}>Choose a genre</option>
+          <option value="">Choose a genre</option>
           <option value="28">Action</option>
           <option value="12">Adventure</option>
           <option value="35">Comedy</option>
@@ -86,9 +86,9 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
           onChange={(a) => setOptionKey(a.target.value)}
           className="keyword"
           id="keyword"
-          defaultValue={undefined}
+          defaultValue=""
         >
-          <option value={undefined}>Choose a topic</option>
+          <option value="">Choose a topic</option>
           <option value="11195">Empire</option>
           <option value="11196">Rebellion</option>
           <option value="803">Androids</option>
