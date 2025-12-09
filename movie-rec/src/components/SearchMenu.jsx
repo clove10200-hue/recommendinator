@@ -82,7 +82,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
       </div>
       <div>
         <select
-          value={optionGenre}
+          value={optionKey}
           onChange={(a) => setOptionKey(a.target.value)}
           className="keyword"
           id="keyword"
