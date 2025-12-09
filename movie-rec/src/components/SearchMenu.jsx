@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { searchMovies, discoverMovies } from "../../services/APIService.js";
 import FavoriteDelete from "./FavoriteDelete.jsx";
+import { useAuthentication } from "../../services/authService.js";
 
 export default function SearchMenu({ data, setData, favorites, refreshFilters } = {}) {
   const [optionYear, setOptionYear] = useState("");
@@ -8,6 +9,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
   const [optionGenre, setOptionGenre] = useState("");
   const [optionKey, setOptionKey] = useState("");
   const [query, setQuery] = useState("");
+  const user = useAuthentication();
 
   function fetchSearch() {
     if ((!query || query.trim() === "") && !optionYear && !optionLang) return;
@@ -27,7 +29,6 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
       with_keywords: optionKey || undefined,
       year: optionYear || undefined,
       language: optionLang || undefined,
-
     }).then((r) => {
       if (!r) return;
       setData(r);
@@ -38,7 +39,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
     <div className="left">
       <h2>Search Menu</h2>
       <input type="text" placeholder="Search for a movie..." value={query} onChange={(e) => setQuery(e.target.value)} />
-      <button onClick={() => fetchSearch()}>Search</button>
+      <button onClick={() => fetchSearch()} disabled={!user || (!query && !optionYear && !optionLang)}>Search</button>
 
       <div className="menu">
         <div>
@@ -102,7 +103,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
             <option value="6148">Courtroom</option>
           </select>        
       </div>
-      <button onClick={() => fetchDiscover()} disabled={!optionGenre && !optionKey && !optionYear && !optionLang}>Recommend Me!</button>
+      <button onClick={() => fetchDiscover()} disabled={!user || (!optionGenre && !optionKey && !optionYear && !optionLang)}>Recommend Me!</button>
       <div>
         <h2>Favorites</h2>
         <div>
