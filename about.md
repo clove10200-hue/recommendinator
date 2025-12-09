@@ -51,3 +51,7 @@ Thanks to the Vite, React, TMDB API, and Google's Firebase for making this proje
 ### Home Logged out
 
 ![Logged out](./images/logged-out.png)
+
+### Error handling for missing .env variable
+
+![Missing Env Variable](./images/error-handling-for-missing-env.png)
