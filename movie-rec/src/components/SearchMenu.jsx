@@ -51,7 +51,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
           onChange={(l) => setOptionYear(l.target.value)}
           inputMode="numeric"
         />
-        <select value={optionLang} onChange={(b) => setOptionLang(b.target.value)} className="language" id="language" defaultValue="">
+        <select value={optionLang} onChange={(b) => setOptionLang(b.target.value)} className="language" id="language">
           <option value="">Choose a language</option>
           <option value="en">English</option>
           <option value="fr">French</option>
@@ -60,7 +60,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
         </select>
       </div>
       <div>
-        <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre" defaultValue={undefined}>
+        <select value={optionGenre} onChange={(a) => setOptionGenre(a.target.value)} className="genre" id="genre">
           <option value="">Choose a genre</option>
           <option value="28">Action</option>
           <option value="12">Adventure</option>
@@ -75,7 +75,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
         </select>
       </div>
       <div>
-        <select value={optionKey} onChange={(a) => setOptionKey(a.target.value)} className="keyword" id="keyword" defaultValue="">
+        <select value={optionKey} onChange={(a) => setOptionKey(a.target.value)} className="keyword" id="keyword">
           <option value="">Choose a topic</option>
           <option value="11195">Empire</option>
           <option value="11196">Rebellion</option>
