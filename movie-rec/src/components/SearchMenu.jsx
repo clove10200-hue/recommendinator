@@ -102,7 +102,7 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
             <option value="6148">Courtroom</option>
           </select>        
       </div>
-      <button onClick={() => fetchDiscover()}>Recommend Me!</button>
+      <button onClick={() => fetchDiscover()} disabled={!optionGenre && !optionKey && !optionYear && !optionLang}>Recommend Me!</button>
       <div>
         <h2>Favorites</h2>
         <div>
