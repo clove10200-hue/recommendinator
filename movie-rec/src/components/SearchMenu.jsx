@@ -15,8 +15,8 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
     if ((!query || query.trim() === "") && !optionYear && !optionLang) return;
     searchMovies({
       query,
-      year: optionYear || undefined,
-      language: optionLang || undefined,
+      year: optionYear,
+      language: optionLang,
     }).then((r) => {
       if (!r) return;
       setData(r);
@@ -25,10 +25,10 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
 
   function fetchDiscover() {
     discoverMovies({
-      with_genres: optionGenre || undefined,
-      with_keywords: optionKey || undefined,
-      year: optionYear || undefined,
-      language: optionLang || undefined,
+      with_genres: optionGenre,
+      with_keywords: optionKey,
+      year: optionYear,
+      language: optionLang,
     }).then((r) => {
       if (!r) return;
       setData(r);
