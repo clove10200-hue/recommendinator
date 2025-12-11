@@ -82,7 +82,6 @@ export default function SearchMenu({ data, setData, favorites, refreshFilters } 
           <option value="803">Androids</option>
           <option value="658">The Sea</option>
           <option value="6054">Friendship</option>
-          <option value="10749">Romance</option>
           <option value="1605">New Love</option>
           <option value="207844">College Student</option>
           <option value="1462">Samurai</option>
