@@ -6,7 +6,7 @@ A simple web app that allows people to get recommendations based on a search que
 
 This is hosted on my server till Jan 2, 2026 (or possibly later TBD).
 
-**URL:** https://ock08s0wg4ko8ggccsgcggk0.ashmw.net/
+**URL:** DEPRECIATED
 
 ## Team
 
